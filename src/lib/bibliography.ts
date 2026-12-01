@@ -18,9 +18,15 @@ export type BibliographyVersion = {
  */
 export const bibliographyVersions: BibliographyVersion[] = [
   {
+    version: '12-2026',
+    releasedAt: 'December 2026',
+    href: '/contents/(M)GWR-Bibliography.pdf',
+    size: '5.5 MB'
+  },
+  {
     version: '10-2026',
     releasedAt: 'October 2026',
-    href: '/contents/(M)GWR-Bibliography.pdf',
+    href: '/contents/(M)GWR-Bibliography-10-2026.pdf',
     size: '5.6 MB'
   },
   {
