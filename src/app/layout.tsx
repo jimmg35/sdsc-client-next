@@ -6,7 +6,6 @@ import { textSizeInitScript } from '@/lib/textSize';
 import { SITE_PALETTE, themeInitScript } from '@/lib/theme';
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
-import { Analytics } from '@vercel/analytics/next';
 import { NextIntlClientProvider } from 'next-intl';
 import { IBM_Plex_Sans } from 'next/font/google';
 import Script from 'next/script';
@@ -63,8 +62,9 @@ export default function RootLayout({
           <GAPageView />
         </Suspense>
         <div hidden dangerouslySetInnerHTML={{ __html: easternEgg }} />
+        {/* No Vercel Analytics: the site is served from sdsc.fsu.edu, where
+            its /_vercel/insights script 404s on every page. GA covers it. */}
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
-        <Analytics />
         <DevTools />
       </body>
     </html>

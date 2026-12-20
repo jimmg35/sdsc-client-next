@@ -142,9 +142,13 @@ const Navbar = () => {
   // stay lengths/percentages in both states, and the radius is a real length
   // rather than `rounded-full`'s 9999px, which would sit at "fully round" for
   // almost the whole transition and then snap square at the last frame.
+  // The docked bar re-blurs whatever scrolls under it on every frame, and the
+  // cost grows with the radius: at backdrop-blur-xl (24px) it dropped about a
+  // tenth of scroll frames on a software-rendered GPU, at -md (12px) next to
+  // none. Over an 80% surface the two look the same.
   const shellClass = `mx-auto border transition-[width,max-width,margin,border-radius,border-color,background-color,box-shadow] ${MORPH} ${
     hasScrolled
-      ? 'mt-3 w-[calc(100%_-_1rem)] max-w-6xl rounded-[28px] border-accent-600/20 bg-surface/80 shadow-lift backdrop-blur-xl backdrop-saturate-150 md:rounded-[32px] dark:bg-accent-100/80'
+      ? 'mt-3 w-[calc(100%_-_1rem)] max-w-6xl rounded-[28px] border-accent-600/20 bg-surface/80 shadow-lift backdrop-blur-md backdrop-saturate-150 md:rounded-[32px] dark:bg-accent-100/80'
       : 'mt-0 w-full max-w-full rounded-none border-transparent border-b-accent-600/20 bg-surface shadow-none dark:bg-accent-50'
   }`;
 
