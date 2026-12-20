@@ -32,11 +32,24 @@
     outline-offset: 2px;
   }
 
+  /* The light-leak gradient stays put while the page scrolls. It sits on a
+     fixed layer of its own rather than `background-attachment: fixed`, which
+     makes the browser repaint the whole viewport on every scroll frame and
+     dropped a third to a half of them. A fixed element is composited once
+     and only moved. z-index -1 keeps it under all page content, inside the
+     root stacking context, over the page colour below. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--background-gradient);
+    background-size: cover;
+  }
+
   body {
     background-color: var(--color-accent-50);
-    background-image: var(--background-gradient);
-    background-attachment: fixed;
-    background-size: cover;
     color: var(--color-ink-900);
     font-family:
       'Inter',

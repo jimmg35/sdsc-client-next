@@ -43,7 +43,7 @@ export default function NavNotice() {
 
   return (
     <div className="flex justify-center px-3">
-      <div className="notice-glass pointer-events-auto mt-2 flex max-w-full items-center rounded-full border border-white/60 bg-surface/60 shadow-lift-sm backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-accent-100/60">
+      <div className="notice-glass pointer-events-auto mt-2 flex max-w-full items-center rounded-full border border-white/60 bg-surface/60 shadow-lift-sm backdrop-blur-md backdrop-saturate-150 dark:border-white/10 dark:bg-accent-100/60">
         <Link
           href={NOTICE_HREF}
           className="group flex min-w-0 items-center gap-2.5 py-1.5 pl-3.5 pr-2 sm:gap-3"
