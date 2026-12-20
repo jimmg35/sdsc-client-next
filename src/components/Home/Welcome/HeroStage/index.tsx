@@ -1,5 +1,8 @@
 'use client';
 
+import Snowfall from '@/components/Holiday/Snowfall';
+import { useHolidaySeason } from '@/lib/holiday';
+import { Snowflake } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 
 const HERO_IMAGE = '/img/welcome-banner/mgwr-bg.png';
@@ -12,11 +15,13 @@ const TILT_RANGE = 0.5;
 type HeroStageProps = {
   title: string;
   scrollLabel: string;
+  holidayGreeting: string;
 };
 
-const HeroStage = ({ title, scrollLabel }: HeroStageProps) => {
+const HeroStage = ({ title, scrollLabel, holidayGreeting }: HeroStageProps) => {
   const stageRef = useRef<HTMLElement | null>(null);
   const frameRef = useRef<number | null>(null);
+  const isHoliday = useHolidaySeason();
 
   // Pointer parallax is written straight to CSS custom properties rather than
   // React state: the values change on every mouse move and nothing else on the
@@ -78,12 +83,21 @@ const HeroStage = ({ title, scrollLabel }: HeroStageProps) => {
       <div aria-hidden className="hero-weave absolute inset-0" />
       <div aria-hidden className="hero-sheen absolute inset-0" />
       <div aria-hidden className="hero-vignette absolute inset-0" />
+      {isHoliday && <Snowfall />}
 
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col justify-center px-6 pt-24 pb-28 sm:px-8">
-        <span aria-hidden className="hero-rule mb-6 flex items-center gap-3">
-          <i className="hero-pip" />
-          <i className="hero-line" />
-        </span>
+        {/* A fixed height, so the greeting arriving after hydration does not
+            nudge the title down. */}
+        <div className="hero-rule mb-6 flex h-4 items-center gap-3">
+          <i aria-hidden className="hero-pip" />
+          <i aria-hidden className="hero-line" />
+          {isHoliday && (
+            <p className="hero-greeting">
+              <Snowflake aria-hidden size={12} strokeWidth={2.25} />
+              {holidayGreeting}
+            </p>
+          )}
+        </div>
 
         <h1 className="max-w-[15ch] text-[2.15rem] leading-[1.08] font-semibold tracking-tight text-white sm:text-[3rem] lg:text-[3.9rem]">
           {words.map((word, index) => (
