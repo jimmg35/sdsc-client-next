@@ -2,11 +2,11 @@
 
 import StoryModal from '@/components/Stories/StoryModal';
 import Avatar from '@/components/Utility/Avatar';
+import Link from '@/components/Utility/Link';
 import type { StoryEvent } from '@/lib/stories/types';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Play } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
 
 type StoryRailProps = {
   stories: StoryEvent[];

@@ -1,9 +1,9 @@
 import AnnouncementCard from '@/components/Utility/AnnouncementCard';
+import Link from '@/components/Utility/Link';
 import { AnnouncementData, getAllAnnouncements } from '@/lib/announcements';
 import { ArrowUpRight } from 'lucide-react';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import Image from 'next/image';
-import Link from 'next/link';
 
 export default async function Announcements() {
   const t = await getTranslations('announcements');

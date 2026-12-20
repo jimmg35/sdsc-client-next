@@ -1,8 +1,14 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const FLAKE_COUNT = 48;
+
+// The snow starts once the title has finished rising (its last word lands
+// about 1.4s in) and the browser has a quiet moment. Styling 48 animated
+// layers and starting their 96 animations is the heaviest thing the hero does
+// after it mounts; done straight away, it competed with the entrance.
+const SNOW_START_DELAY_MS = 1400;
 
 // How many times each flake is drawn down its column, one hero-height apart.
 // Only one copy is ever in view, so the flurry looks the same, but the loop
@@ -51,6 +57,25 @@ const FLAKES = (() => {
  */
 const Snowfall = () => {
   const ref = useRef<HTMLDivElement | null>(null);
+  const [isFalling, setIsFalling] = useState(false);
+
+  useEffect(() => {
+    let idle = 0;
+    const timer = window.setTimeout(() => {
+      if (typeof window.requestIdleCallback !== 'function') {
+        setIsFalling(true);
+        return;
+      }
+      idle = window.requestIdleCallback(() => setIsFalling(true), {
+        timeout: 1000
+      });
+    }, SNOW_START_DELAY_MS);
+
+    return () => {
+      window.clearTimeout(timer);
+      if (idle) window.cancelIdleCallback(idle);
+    };
+  }, []);
 
   useEffect(() => {
     const field = ref.current;
@@ -62,7 +87,9 @@ const Snowfall = () => {
     observer.observe(field);
 
     return () => observer.disconnect();
-  }, []);
+  }, [isFalling]);
+
+  if (!isFalling) return null;
 
   return (
     <div ref={ref} aria-hidden className="hero-snow absolute inset-0">

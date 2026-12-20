@@ -1,10 +1,10 @@
 import PortraitRibbon from '@/components/Members/PortraitRibbon';
 import Avatar from '@/components/Utility/Avatar';
+import Link from '@/components/Utility/Link';
 import { MemberData } from '@/lib/members';
 import { ArrowUpRight, GraduationCap, Mail } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import Image from 'next/image';
-import Link from 'next/link';
 
 export type MemberDirectorySection = {
   id: string;

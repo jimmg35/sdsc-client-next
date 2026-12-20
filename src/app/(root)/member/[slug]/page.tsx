@@ -1,6 +1,7 @@
 import PortraitRibbon from '@/components/Members/PortraitRibbon';
 import SelectedPublicationCard from '@/components/Members/SelectedPublicationCard';
 import Avatar from '@/components/Utility/Avatar';
+import Link from '@/components/Utility/Link';
 import { markdownToHTML } from '@/lib/md';
 import {
   MemberEducation,
@@ -15,7 +16,6 @@ import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { getTranslations } from 'next-intl/server';
 import Image from 'next/image';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 type Props = Promise<{

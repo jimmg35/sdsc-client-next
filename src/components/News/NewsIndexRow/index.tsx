@@ -1,8 +1,8 @@
+import Link from '@/components/Utility/Link';
 import { NewsData } from '@/lib/news';
 import { ArrowUpRight } from 'lucide-react';
 import { getFormatter } from 'next-intl/server';
 import Image from 'next/image';
-import Link from 'next/link';
 
 /* Same string for both layers of the tile so they resolve to one optimized
    URL, and the blurred copy costs no extra request. */

@@ -1,6 +1,7 @@
 'use client';
 
 import Avatar from '@/components/Utility/Avatar';
+import Link from '@/components/Utility/Link';
 import type { StoryEvent, StoryMember } from '@/lib/stories/types';
 import {
   ArrowLeft,
@@ -22,7 +23,6 @@ import {
 import { createPortal } from 'react-dom';
 import { useFormatter, useTranslations } from 'next-intl';
 import Image from 'next/image';
-import Link from 'next/link';
 
 /* Long enough to take in a title and its summary. The spotlight beside it
    can take longer, which is what the pause button — and resting the pointer
