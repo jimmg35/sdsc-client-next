@@ -2,6 +2,7 @@
 
 import CitationCard from '@/components/MGWR/CitationCard';
 import DownloadCard from '@/components/Utility/DownloadCard';
+import Link from '@/components/Utility/Link';
 import { AppleIcon, WindowsIcon } from '@/components/Utility/PlatformIcon';
 import { bibliographyVersions, currentBibliography } from '@/lib/bibliography';
 import { trackMGWRDownload } from '@/lib/ga';
@@ -17,7 +18,6 @@ import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import Link from 'next/link';
 
 const DOWNLOAD_VERSION = '3.0';
 const PREVIOUS_VERSION = '2.2.1';

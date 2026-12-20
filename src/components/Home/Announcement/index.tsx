@@ -1,5 +1,5 @@
+import Link from '@/components/Utility/Link';
 import { Fade } from 'react-awesome-reveal';
-import Link from 'next/link';
 
 const Announcement = () => {
   return (

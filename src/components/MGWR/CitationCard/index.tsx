@@ -1,8 +1,8 @@
 'use client';
 
+import Link from '@/components/Utility/Link';
 import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 
 interface CitationCardProps {
   /** 1-based position, rendered as the marker in the left gutter. */

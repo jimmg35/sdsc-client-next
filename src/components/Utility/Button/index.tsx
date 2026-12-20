@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/Utility/Link';
 
 const Button = ({
   href,

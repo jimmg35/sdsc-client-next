@@ -1,6 +1,6 @@
+import Link from '@/components/Utility/Link';
 import type { MemberBadge } from '@/lib/members';
 import Image from 'next/image';
-import Link from 'next/link';
 
 /* Clarivate's guidance has the ribbon hang from the top-right edge of the
    picture. It straddles the frame's right edge rather than sitting inside it,

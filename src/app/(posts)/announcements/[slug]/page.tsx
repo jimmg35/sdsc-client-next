@@ -1,3 +1,4 @@
+import Link from '@/components/Utility/Link';
 import {
   getAllAnnouncements,
   getAnnouncementBySlug
@@ -6,7 +7,6 @@ import { markdownToHTML } from '@/lib/md';
 import { ArrowLeft, Calendar, User } from 'lucide-react';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import Image from 'next/image';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 type Props = Promise<{

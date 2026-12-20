@@ -1,8 +1,8 @@
 import NewsIndexRow from '@/components/News/NewsIndexRow';
+import Link from '@/components/Utility/Link';
 import { NewsData, getAllNews } from '@/lib/news';
 import { ArrowUpRight, RadioTower } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
-import Link from 'next/link';
 
 const News = async () => {
   const t = await getTranslations('home.news');

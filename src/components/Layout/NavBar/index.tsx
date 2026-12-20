@@ -4,6 +4,7 @@ import SantaHat from '@/components/Holiday/SantaHat';
 // import NotificationBanner from '@/components/Layout/NotificationBanner';
 import NavNotice from '@/components/Layout/NavNotice';
 import OfficialSiteBar from '@/components/Layout/OfficialSiteBar';
+import Link from '@/components/Utility/Link';
 import easternEgg from '@/lib/easterneggs';
 import { useHolidaySeason } from '@/lib/holiday';
 import {
@@ -24,7 +25,6 @@ import type { LucideIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 type PrimaryNavItem = {

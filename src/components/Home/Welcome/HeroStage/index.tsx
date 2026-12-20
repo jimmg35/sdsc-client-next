@@ -4,6 +4,7 @@ import Snowfall from '@/components/Holiday/Snowfall';
 import { useHolidaySeason } from '@/lib/holiday';
 import { Snowflake } from 'lucide-react';
 import { useEffect, useRef } from 'react';
+import { preload } from 'react-dom';
 
 const HERO_IMAGE = '/img/welcome-banner/mgwr-bg.png';
 
@@ -22,6 +23,12 @@ const HeroStage = ({ title, scrollLabel, holidayGreeting }: HeroStageProps) => {
   const stageRef = useRef<HTMLElement | null>(null);
   const frameRef = useRef<number | null>(null);
   const isHoliday = useHolidaySeason();
+
+  // The artwork is only named in a CSS custom property, so the browser would
+  // not find it until styles and layout had run: the hero painted dark and the
+  // picture arrived later, under the rising title. A preload in <head> starts
+  // it alongside the stylesheets.
+  preload(HERO_IMAGE, { as: 'image', fetchPriority: 'high' });
 
   // Pointer parallax is written straight to CSS custom properties rather than
   // React state: the values change on every mouse move and nothing else on the
