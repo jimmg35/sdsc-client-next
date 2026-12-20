@@ -1,6 +1,6 @@
 import Avatar from '@/components/Utility/Avatar';
+import Link from '@/components/Utility/Link';
 import { MemberData, getMemberById } from '@/lib/members';
-import Link from 'next/link';
 import Heading from '../Heading';
 
 const resolveMembers = (entries: Array<MemberData | null>): MemberData[] =>

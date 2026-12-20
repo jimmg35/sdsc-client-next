@@ -1,4 +1,5 @@
 import BriefingCoverage from '@/components/News/BriefingCoverage';
+import Link from '@/components/Utility/Link';
 import {
   type BriefingSegment,
   getCurrentBriefing,
@@ -8,7 +9,6 @@ import { markdownToHTML } from '@/lib/md';
 import { getRecentNewsWindow } from '@/lib/news';
 import { ArrowLeft, Bot } from 'lucide-react';
 import { getFormatter, getTranslations } from 'next-intl/server';
-import Link from 'next/link';
 
 const LONG_DATE = { year: 'numeric', month: 'long', day: 'numeric' } as const;
 const SHORT_DATE = { year: 'numeric', month: 'short', day: 'numeric' } as const;

@@ -1,8 +1,8 @@
-import { CONTACT_ADDRESS_LINES, CONTACTS } from '@/lib/contact';
+import Link from '@/components/Utility/Link';
+import { CONTACTS, CONTACT_ADDRESS_LINES } from '@/lib/contact';
 import { ArrowUpRight, Mail, MapPin } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import Image from 'next/image';
-import Link from 'next/link';
 
 const quickLinks = [
   { key: 'home', href: '/' },
@@ -14,7 +14,7 @@ const quickLinks = [
 ];
 
 /** Build marker shown in the footer bar, bumped with each release. */
-const BUILD_VERSION = 'b0.20261220.296';
+const BUILD_VERSION = 'b0.20261220.297';
 
 const RULE = 'border-accent-600/25';
 
@@ -95,9 +95,7 @@ const Footer = async () => {
                     className="mt-1 shrink-0 text-primary-600"
                   />
                   <span className="min-w-0">
-                    <span className="block text-ink-500">
-                      {tContact(key)}
-                    </span>
+                    <span className="block text-ink-500">{tContact(key)}</span>
                     <a
                       href={`mailto:${email}`}
                       className="break-words transition-colors duration-300 hover:text-primary-600"

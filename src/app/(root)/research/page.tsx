@@ -1,3 +1,4 @@
+import Link from '@/components/Utility/Link';
 import { PublicationData, getPublicationsByIds } from '@/lib/publications';
 import {
   ArrowUpRight,
@@ -11,7 +12,6 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
-import Link from 'next/link';
 
 type FocusArea = {
   key: string;

@@ -1,5 +1,5 @@
+import Link from '@/components/Utility/Link';
 import { MemberData } from '@/lib/members';
-import Link from 'next/link';
 import Avatar from '../Avatar';
 
 const ProfileCard = ({

@@ -1,11 +1,11 @@
 import Avatar from '@/components/Utility/Avatar';
+import Link from '@/components/Utility/Link';
 import { markdownToHTML, stripLeadingHeading } from '@/lib/md';
 import { getMemberById } from '@/lib/members';
 import { getAllNews, getNewsBySlug } from '@/lib/news';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import Image from 'next/image';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 type Props = Promise<{

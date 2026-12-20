@@ -1,14 +1,13 @@
 ﻿import GAPageView from '@/components/Analytics/GAPageView';
 import DevTools from '@/components/DevTools';
 import easternEgg from '@/lib/easterneggs';
-import { GA_ID, gaInitScript } from '@/lib/ga';
+import { gaInitScript } from '@/lib/ga';
 import { textSizeInitScript } from '@/lib/textSize';
 import { SITE_PALETTE, themeInitScript } from '@/lib/theme';
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { IBM_Plex_Sans } from 'next/font/google';
-import Script from 'next/script';
 import './globals.css';
 
 const inter = IBM_Plex_Sans({
@@ -49,14 +48,11 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: textSizeInitScript }} />
         {/* Plain inline script rather than next/script: this has to run before
             hydration so window.gtag already exists when GAPageView and the
-            MGWR download handler call it. gtag.js itself can load late. */}
+            MGWR download handler call it. It also loads gtag.js, deliberately
+            late; see GTAG_LOAD_DELAY_MS. */}
         <script dangerouslySetInnerHTML={{ __html: gaInitScript }} />
       </head>
       <body className={`${inter.className} ${inter.variable} antialiased`}>
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-          strategy="afterInteractive"
-        />
         {/* useSearchParams needs a suspense boundary under output: 'export'. */}
         <Suspense fallback={null}>
           <GAPageView />

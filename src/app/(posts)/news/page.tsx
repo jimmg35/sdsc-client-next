@@ -1,9 +1,9 @@
 import NewsIndexRow from '@/components/News/NewsIndexRow';
+import Link from '@/components/Utility/Link';
 import { NewsData, getAllNews } from '@/lib/news';
 import { ArrowUpRight, RadioTower } from 'lucide-react';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import Image from 'next/image';
-import Link from 'next/link';
 
 const RULE = 'border-accent-600/25';
 

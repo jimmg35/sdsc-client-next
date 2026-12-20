@@ -1,9 +1,9 @@
 'use client';
 
+import Link from '@/components/Utility/Link';
 import { ArrowUpRight, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 // Retiring the notice is taking it out of the navbar. A new one gets a new id,
