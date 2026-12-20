@@ -46,6 +46,7 @@
   },
   "home": {
     "welcome": {
+      "holidayGreeting": "Merry Christmas & Happy New Year",
       "scrollDown": "Scroll Down",
       "title": "Welcome to the Spatial Data Science Center!"
     },

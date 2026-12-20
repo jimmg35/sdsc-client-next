@@ -1,9 +1,11 @@
 'use client';
 
+import SantaHat from '@/components/Holiday/SantaHat';
 // import NotificationBanner from '@/components/Layout/NotificationBanner';
 import NavNotice from '@/components/Layout/NavNotice';
 import OfficialSiteBar from '@/components/Layout/OfficialSiteBar';
 import easternEgg from '@/lib/easterneggs';
+import { useHolidaySeason } from '@/lib/holiday';
 import {
   AppWindowMac,
   ArrowUpRight,
@@ -79,6 +81,7 @@ const Navbar = () => {
   const pathname = usePathname();
   const [hasScrolled, setHasScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const isHoliday = useHolidaySeason();
 
   const isDense =
     measureLabelWeight(primaryNavItems.map((item) => t(item.key))) >
@@ -193,17 +196,25 @@ const Navbar = () => {
             className="shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-400"
           >
             {/* Shrunk with a transform rather than new width/height props, so
-                the image is never re-laid-out or re-requested mid-scroll. */}
-            <Image
-              width={145}
-              height={46}
-              src="/img/sdsc-logo.png"
-              alt="SDSC logo"
-              priority
-              className={`w-[9.0625rem] origin-left rounded-md object-cover transition-transform dark:invert ${MORPH} ${
+                the image is never re-laid-out or re-requested mid-scroll. The
+                transform sits on a wrapper so the holiday hat shrinks with it. */}
+            <span
+              className={`relative block origin-left transition-transform ${MORPH} ${
                 hasScrolled ? 'scale-[0.82]' : 'scale-100'
               }`}
-            />
+            >
+              <Image
+                width={145}
+                height={46}
+                src="/img/sdsc-logo.png"
+                alt="SDSC logo"
+                priority
+                className="w-[9.0625rem] rounded-md object-cover dark:invert"
+              />
+              {isHoliday && (
+                <SantaHat className="holiday-hat absolute top-[-0.7rem] left-[0.45rem] w-[1.6rem]" />
+              )}
+            </span>
           </Link>
 
           <div className="hidden min-w-0 items-center gap-3 lg:flex">
