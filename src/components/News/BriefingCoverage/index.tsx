@@ -1,6 +1,7 @@
 'use client';
 
 import Link from '@/components/Utility/Link';
+import { isMotionReduced } from '@/lib/motion';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
@@ -58,13 +59,9 @@ const BriefingCoverage = ({ segments, months, stories }: Props) => {
       window.clearTimeout(clearHighlightRef.current);
     }
 
-    const reduceMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-
     setActiveSlug(slug);
     target.scrollIntoView({
-      behavior: reduceMotion ? 'auto' : 'smooth',
+      behavior: isMotionReduced() ? 'auto' : 'smooth',
       block: 'start'
     });
     window.history.replaceState(null, '', `#${passageId(slug)}`);
@@ -242,10 +239,13 @@ const BriefingCoverage = ({ segments, months, stories }: Props) => {
                     <button
                       type="button"
                       onClick={() => focusStory(story.slug)}
-                      aria-label={t('window.jump', { title: story.title })}
                       className={rowClass}
                     >
                       {body}
+                      {/* After the visible text rather than in place of it,
+                          so the name still starts with what is on screen
+                          (WCAG 2.5.3) for voice control. */}
+                      <span className="sr-only">{t('window.jumpHint')}</span>
                     </button>
                   ) : (
                     <Link href={`/news/${story.slug}`} className={rowClass}>

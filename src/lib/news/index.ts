@@ -15,6 +15,9 @@ export interface NewsData {
   thumbnail?: string;
   /** A clip shown in place of the thumbnail on the post, which is its poster. */
   video?: string;
+  /** What the clip shows, in words, for anyone who cannot see it (WCAG
+   * 1.2.1). Read out with the player; say whether it has sound. */
+  videoDescription?: string;
   sourceUrl?: string;
   content: string;
 }
@@ -66,6 +69,7 @@ export function getAllNews(): NewsData[] {
       description: data.description,
       thumbnail: parseMediaPath(data.thumbnail),
       video: parseMediaPath(data.video),
+      videoDescription: parseMediaPath(data.videoDescription),
       sourceUrl: data.sourceUrl || undefined,
       content
     };
@@ -94,6 +98,7 @@ export function getNewsBySlug(slug: string): NewsData {
     description: data.description,
     thumbnail: parseMediaPath(data.thumbnail),
     video: parseMediaPath(data.video),
+    videoDescription: parseMediaPath(data.videoDescription),
     sourceUrl: data.sourceUrl || undefined,
     content
   };

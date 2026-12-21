@@ -2,6 +2,7 @@
 
 import Avatar from '@/components/Utility/Avatar';
 import Link from '@/components/Utility/Link';
+import { isMotionReduced } from '@/lib/motion';
 import type { StoryEvent, StoryMember } from '@/lib/stories/types';
 import {
   ArrowLeft,
@@ -79,11 +80,10 @@ export default function StoryModal({
   const [focusedMemberId, setFocusedMemberId] = useState<string | null>(null);
 
   /* Four separate reasons to hold a story still; it plays only when none of
-     them apply. Under reduced motion the viewer opens paused. */
+     them apply. Under reduced motion (system setting or the top bar's pause
+     button) the viewer opens paused. */
   const [userPaused, setUserPaused] = useState(
-    () =>
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    () => typeof window !== 'undefined' && isMotionReduced()
   );
   const [isHeld, setIsHeld] = useState(false);
   const [isReading, setIsReading] = useState(false);

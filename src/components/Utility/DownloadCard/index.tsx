@@ -53,7 +53,7 @@ const DownloadCard = ({
         {description}
       </p>
 
-      <span className="mt-8 inline-flex items-center gap-2 self-start rounded-full border border-primary-400/70 bg-primary-500/90 px-5 py-2.5 text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-white transition duration-300 group-hover:bg-primary-600">
+      <span className="mt-8 inline-flex items-center gap-2 self-start rounded-full border border-primary-400/70 bg-primary-500 px-5 py-2.5 text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-white transition duration-300 group-hover:bg-primary-600">
         <ArrowDownToLine
           size={16}
           className="transition-transform duration-300 group-hover:translate-y-0.5"

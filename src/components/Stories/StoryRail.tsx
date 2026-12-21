@@ -3,6 +3,7 @@
 import StoryModal from '@/components/Stories/StoryModal';
 import Avatar from '@/components/Utility/Avatar';
 import Link from '@/components/Utility/Link';
+import { useReducedMotion } from '@/lib/motion/useReducedMotion';
 import type { StoryEvent } from '@/lib/stories/types';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Play } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -211,11 +212,13 @@ export default function StoryRail({
                   {/* Full names run past this column, so the label wraps to
                       two lines rather than truncating someone mid-surname,
                       and holds that height either way to keep the titles
-                      below on one baseline across the row. */}
-                  <p className="mt-5 line-clamp-2 min-h-8 text-[0.68rem] font-semibold uppercase leading-4 tracking-[0.2em] text-primary-600">
+                      below on one baseline across the row. Neither line is
+                      clamped: with wider letter or word spacing (WCAG 1.4.12)
+                      the text grows instead of being cut off. */}
+                  <p className="mt-5 min-h-8 text-[0.68rem] font-semibold uppercase leading-4 tracking-[0.2em] text-primary-600">
                     {label}
                   </p>
-                  <p className="mt-2 line-clamp-3 text-sm leading-6 text-ink-900 transition-colors duration-300 group-hover/story:text-primary-600">
+                  <p className="mt-2 text-sm leading-6 text-ink-900 transition-colors duration-300 group-hover/story:text-primary-600">
                     {story.title}
                   </p>
                 </button>
@@ -241,17 +244,18 @@ export default function StoryRail({
    heatmap ramp turns around it, contour lines ripple out from it, and a play
    badge says there is footage behind it. The clip only runs while the ring is
    on screen, and under reduced motion none of it moves; the cover, which is
-   the clip's first frame, stands still instead. */
+   the clip's first frame, stands still instead. Pausing from the top bar
+   stops a clip that is already running. */
 function LiveRing({ cover, clip }: { cover: string; clip?: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const video = videoRef.current;
+    if (!video) return;
 
-    if (
-      !video ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
+    if (reducedMotion) {
+      video.pause();
       return;
     }
 
@@ -265,7 +269,7 @@ function LiveRing({ cover, clip }: { cover: string; clip?: string }) {
 
     observer.observe(video);
     return () => observer.disconnect();
-  }, []);
+  }, [reducedMotion]);
 
   return (
     <span className="relative inline-flex">

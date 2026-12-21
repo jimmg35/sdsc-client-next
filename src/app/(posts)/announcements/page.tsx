@@ -2,8 +2,14 @@ import AnnouncementCard from '@/components/Utility/AnnouncementCard';
 import Link from '@/components/Utility/Link';
 import { AnnouncementData, getAllAnnouncements } from '@/lib/announcements';
 import { ArrowUpRight } from 'lucide-react';
+import type { Metadata } from 'next';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import Image from 'next/image';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('pageTitles');
+  return { title: t('announcements') };
+}
 
 export default async function Announcements() {
   const t = await getTranslations('announcements');

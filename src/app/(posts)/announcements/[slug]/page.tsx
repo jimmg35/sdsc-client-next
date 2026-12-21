@@ -5,6 +5,7 @@ import {
 } from '@/lib/announcements';
 import { markdownToHTML } from '@/lib/md';
 import { ArrowLeft, Calendar, User } from 'lucide-react';
+import type { Metadata } from 'next';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
@@ -12,6 +13,18 @@ import { notFound } from 'next/navigation';
 type Props = Promise<{
   slug: string;
 }>;
+
+export async function generateMetadata(props: {
+  params: Props;
+}): Promise<Metadata> {
+  const { slug } = await props.params;
+  try {
+    const announcement = getAnnouncementBySlug(slug);
+    return announcement ? { title: announcement.title } : {};
+  } catch {
+    return {};
+  }
+}
 
 export async function generateStaticParams() {
   const announcements = getAllAnnouncements();

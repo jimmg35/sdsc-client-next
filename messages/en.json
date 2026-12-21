@@ -6,12 +6,55 @@
   "accessibility": {
     "skipToContent": "Skip to main content"
   },
-  "textSize": {
-    "label": "Text size",
-    "aria": "Set text size to {size}",
-    "small": "Small",
-    "medium": "Medium",
-    "large": "Large"
+  "pageTitles": {
+    "members": "Members",
+    "research": "Research",
+    "mgwr": "MGWR",
+    "publications": "Publications",
+    "news": "News",
+    "briefing": "News Briefing",
+    "announcements": "Announcements",
+    "contact": "Contact",
+    "events": "Events",
+    "accessibility": "Accessibility",
+    "notFound": "Page Not Found"
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "We couldn't find that page",
+    "body": "The page may have moved, or the address may be mistyped. Try one of these instead.",
+    "home": "Go to the home page",
+    "news": "Browse the newsroom",
+    "contact": "Contact the center"
+  },
+  "accessibilityStatement": {
+    "chip": "Accessibility",
+    "title": "Accessibility statement",
+    "intro": "The Spatial Data Science Center wants everyone to be able to use this website, including people who use screen readers, keyboards, voice control, magnification or other assistive technology.",
+    "standardTitle": "Our standard",
+    "standardBody": "We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at Level AA. This is the technical standard set by the U.S. Department of Justice's rule under Title II of the Americans with Disabilities Act, and the one Florida State University follows for its digital content.",
+    "measuresTitle": "What we have done",
+    "measure1": "Every page can be used with a keyboard alone, shows a clear outline around whatever has focus, and starts with a link that skips straight to the main content.",
+    "measure2": "Pages are built with landmarks, headings in order and a distinct page title, so screen-reader users can find their way around.",
+    "measure3": "Text and its background meet the WCAG contrast ratios, and pages reflow to a single column down to 320 pixels wide, so browser zoom up to 400% works without scrolling sideways.",
+    "measure4": "A \"Pause animations\" button in the bar at the top of every page stops the moving parts of the site. If your device is set to reduce motion, they never start.",
+    "measure5": "Images have text alternatives, and videos have a written description of what they show.",
+    "measure6": "Changes such as the number of publications a search finds are announced to screen readers.",
+    "limitsTitle": "Known limitations",
+    "limit1": "Publications link to journal websites and PDF files that their publishers maintain. We cannot guarantee that those are accessible.",
+    "limit2": "Pages we link to on other sites, such as GitHub, Google Scholar and the MGWR documentation, are outside this statement.",
+    "limit3": "The MGWR desktop software is covered by its own documentation, not by this statement.",
+    "feedbackTitle": "Tell us about a barrier",
+    "feedbackBody": "If something on this site does not work for you, or you need information in another format, email us. Please include the page address and a short description of the problem, and we will work with you to get you what you need.",
+    "feedbackEmail": "Email {email}",
+    "fsuTitle": "Florida State University",
+    "fsuBody": "For accessibility questions about FSU more broadly, including accommodations and campus resources, visit FSU Digital Accessibility.",
+    "fsuLink": "FSU Digital Accessibility",
+    "reviewed": "This statement was last reviewed in December 2026."
+  },
+  "motion": {
+    "pause": "Pause animations",
+    "play": "Play animations"
   },
   "common": {
     "download": "Download",
@@ -39,7 +82,10 @@
     "contact": "Contact",
     "explore": "Explore",
     "navigation": "Navigation",
-    "partnerCta": "Partner with SDSC"
+    "partnerCta": "Partner with SDSC",
+    "primaryLabel": "Main",
+    "menuLabel": "Site menu",
+    "menuToggle": "Menu"
   },
   "themeToggle": {
     "aria": "Toggle dark mode"
@@ -250,8 +296,7 @@
       "areasOfInterest": "Areas of Interest",
       "coursesTaught": "Courses Taught",
       "degreeInField": "{degree} in {field}",
-      "present": "Present",
-      "viewProfileAria": "View {name}'s profile"
+      "present": "Present"
     }
   },
   "publications": {
@@ -371,7 +416,7 @@
       "rolling": "{months, plural, =12 {One-year window} other {#-month window}}",
       "empty": "No newsroom stories fall inside this briefing's window.",
       "ordered": "Ordered newest to oldest",
-      "jump": "Jump to the passage on {title}"
+      "jumpHint": ", go to its passage in the briefing"
     }
   },
   "announcements": {
@@ -431,6 +476,7 @@
     "partnerWithUs": "Partner with us",
     "navigate": "Navigate",
     "visit": "Visit",
+    "accessibility": "Accessibility",
     "copyright": "© {year} Spatial Data Science Center. All rights reserved."
   },
   "stories": {

@@ -2,7 +2,7 @@
 import DevTools from '@/components/DevTools';
 import easternEgg from '@/lib/easterneggs';
 import { gaInitScript } from '@/lib/ga';
-import { textSizeInitScript } from '@/lib/textSize';
+import { motionInitScript } from '@/lib/motion';
 import { SITE_PALETTE, themeInitScript } from '@/lib/theme';
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
@@ -19,8 +19,12 @@ const inter = IBM_Plex_Sans({
   variable: '--font-latin'
 });
 
+// Every page names itself first, so tabs, history and screen readers can tell
+// pages apart (WCAG 2.4.2); the home page alone is just the centre's name.
+const SITE_NAME = 'Spatial Data Science Center';
+
 export const metadata: Metadata = {
-  title: 'Spatial Data Science Center',
+  title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
   description: 'Welcome to the SDSC!',
   icons: {
     // src/app/favicon.ico is auto-linked by Next as the legacy fallback, so it
@@ -45,7 +49,7 @@ export default function RootLayout({
     <html lang="en" data-palette={SITE_PALETTE} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <script dangerouslySetInnerHTML={{ __html: textSizeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: motionInitScript }} />
         {/* Plain inline script rather than next/script: this has to run before
             hydration so window.gtag already exists when GAPageView and the
             MGWR download handler call it. It also loads gtag.js, deliberately

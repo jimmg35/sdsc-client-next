@@ -1,4 +1,10 @@
+import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('pageTitles');
+  return { title: t('events') };
+}
 
 export default async function Events() {
   const t = await getTranslations('events');
