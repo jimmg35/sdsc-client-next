@@ -11,6 +11,7 @@ import {
   Vote
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
 type FocusArea = {
@@ -100,6 +101,11 @@ const focusAreas: FocusArea[] = [
 ];
 
 const RULE = 'border-accent-600/25';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('pageTitles');
+  return { title: t('research') };
+}
 
 export default async function Research() {
   const t = await getTranslations('research');
@@ -251,7 +257,7 @@ function PublicationEntry({ publication }: { publication: PublicationData }) {
           {publication.title.replace(/\.$/, '')}
         </h4>
         {publication.author && (
-          <p className="mt-1.5 line-clamp-2 text-sm leading-6 text-ink-700">
+          <p className="mt-1.5 text-sm leading-6 text-ink-700">
             {/* The year already leads the entry. */}
             {publication.author.replace(/\s*\(\d{4}\)\.?$/, '')}
           </p>
@@ -269,12 +275,7 @@ function PublicationEntry({ publication }: { publication: PublicationData }) {
   );
 
   return href ? (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className={`${layout} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-300/70`}
-    >
+    <a href={href} target="_blank" rel="noreferrer" className={`${layout}`}>
       {body}
     </a>
   ) : (

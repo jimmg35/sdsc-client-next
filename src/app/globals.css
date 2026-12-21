@@ -8,21 +8,26 @@
    media query could not honour that pick. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Reduced motion answers to the system setting and to the top bar's pause
+   button, which sets data-motion="reduce" on <html> (src/lib/motion). The
+   ancestor form keeps the selector valid on pseudo-elements; write those as
+   `.host { @variant motion-reduce { &::after { … } } }`. Overrides Tailwind's
+   built-in motion-reduce, so motion-reduce: utilities follow the button too. */
+@custom-variant motion-reduce {
+  @media (prefers-reduced-motion: reduce) {
+    @slot;
+  }
+  :where([data-motion='reduce']) & {
+    @slot;
+  }
+}
+
 @layer base {
   /* Larger type for readability. Every size on the site is in rem, so the
-     root size scales all of it together; percentages keep the reader's own
-     browser setting in play. 112.5% is the default (medium); the text-size
-     control in the top bar moves it via data-text-size (see src/lib/textSize). */
+     root size scales all of it together; a percentage keeps the reader's own
+     browser setting (and zoom) in play. */
   html {
     font-size: 112.5%;
-  }
-
-  html[data-text-size='small'] {
-    font-size: 100%;
-  }
-
-  html[data-text-size='large'] {
-    font-size: 137.5%;
   }
 
   /* A visible focus ring for keyboard users wherever a component has not
@@ -138,8 +143,13 @@
     box-shadow: var(--shadow-surface);
   }
 
+  /* A pale halo used to stand in for the focus outline here and could not be
+     seen on the page ground (about 1.1:1). These controls now keep the
+     site-wide outline from the base layer, a shade darker so it still stands
+     clear of the purple glow some of them cast, and fields firm up their
+     border as well. */
   .calcite-focus {
-    @apply focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-200/50 focus-visible:border-primary-400/60;
+    @apply focus-visible:border-primary-500 focus-visible:outline-primary-700;
   }
 
   .calcite-hover {
@@ -400,11 +410,11 @@
      just reads as noise. */
 
   .glow-link {
-    @apply transition-colors duration-200 text-primary-500 hover:text-primary-600;
+    @apply transition-colors duration-200 text-primary-600 hover:text-primary-700;
   }
 
   .panel-title {
-    @apply flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.32em] text-primary-500;
+    @apply flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.32em] text-primary-600;
   }
 
   .panel-title::before {
@@ -1213,27 +1223,38 @@
 
 /* The hero leans on motion for its entrance; everything it animates is legible
    in its final state, so honouring the preference just skips to that. */
-@media (prefers-reduced-motion: reduce) {
-  .hero-ambient,
-  .hero-plate,
-  .hero-sheen,
-  .hero-pip::after,
-  .hero-scroll-dot,
-  .hero-rule,
-  .hero-scroll,
-  .hero-word-inner,
-  .hero-greeting,
-  .holiday-hat {
+.hero-ambient,
+.hero-plate,
+.hero-sheen,
+.hero-scroll-dot,
+.hero-rule,
+.hero-scroll,
+.hero-word-inner,
+.hero-greeting,
+.holiday-hat {
+  @variant motion-reduce {
     animation: none !important;
     transition: none !important;
   }
+}
 
-  .hero-sheen {
+.hero-pip {
+  @variant motion-reduce {
+    &::after {
+      animation: none !important;
+    }
+  }
+}
+
+.hero-sheen {
+  @variant motion-reduce {
     opacity: 0;
   }
+}
 
-  /* Falling snow is nothing but motion, so it goes entirely. */
-  .hero-snow {
+/* Falling snow is nothing but motion, so it goes entirely. */
+.hero-snow {
+  @variant motion-reduce {
     display: none;
   }
 }
@@ -1241,18 +1262,41 @@
 /* The story viewer's entrances are decoration and go the same way. Its
    progress bar is not — it is the timer — but the viewer opens paused under
    this preference, so the bar only moves once the reader presses play. */
-@media (prefers-reduced-motion: reduce) {
-  .story-enter,
-  .story-dialog-enter,
-  .story-backdrop-enter,
-  .story-ring-live::before,
-  .notice-glass,
-  .notice-dot {
+.story-enter,
+.story-dialog-enter,
+.story-backdrop-enter,
+.notice-glass,
+.notice-dot {
+  @variant motion-reduce {
     animation: none !important;
   }
+}
 
-  .story-ripple,
-  .notice-glass::after {
+.story-ring-live {
+  @variant motion-reduce {
+    &::before {
+      animation: none !important;
+    }
+  }
+}
+
+.story-ripple {
+  @variant motion-reduce {
+    display: none;
+  }
+}
+
+.notice-glass {
+  @variant motion-reduce {
+    &::after {
+      display: none;
+    }
+  }
+}
+
+/* Nothing moves, so there is nothing for the pause button to pause. */
+@media (prefers-reduced-motion: reduce) {
+  .motion-toggle {
     display: none;
   }
 }
@@ -1260,11 +1304,14 @@
 /* MGWR 3.0 launch hero on /mgwr. The ring around the app mark turns on the
    same ramp as the navbar notice's dot, so the notice and the release it
    points to read as one thing. */
+/* The warm middle stop is accent-600 rather than -500: the sheen slides the
+   whole gradient across the numerals, and -500 dropped them under the 3:1
+   that large text needs against the page. */
 .mgwr-launch-version {
   background: linear-gradient(
     100deg,
     var(--color-primary-500),
-    var(--color-accent-500),
+    var(--color-accent-600),
     var(--color-primary-600)
   );
   background-size: 200% 100%;
@@ -1346,10 +1393,17 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mgwr-launch-rise,
-  .mgwr-launch-version,
-  .mgwr-launch-ring::before {
+.mgwr-launch-rise,
+.mgwr-launch-version {
+  @variant motion-reduce {
     animation: none;
+  }
+}
+
+.mgwr-launch-ring {
+  @variant motion-reduce {
+    &::before {
+      animation: none;
+    }
   }
 }

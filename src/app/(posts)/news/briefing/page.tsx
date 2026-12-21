@@ -8,10 +8,16 @@ import {
 import { markdownToHTML } from '@/lib/md';
 import { getRecentNewsWindow } from '@/lib/news';
 import { ArrowLeft, Bot } from 'lucide-react';
+import type { Metadata } from 'next';
 import { getFormatter, getTranslations } from 'next-intl/server';
 
 const LONG_DATE = { year: 'numeric', month: 'long', day: 'numeric' } as const;
 const SHORT_DATE = { year: 'numeric', month: 'short', day: 'numeric' } as const;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('pageTitles');
+  return { title: t('briefing') };
+}
 
 export default async function NewsBriefingPage() {
   const t = await getTranslations('briefing');

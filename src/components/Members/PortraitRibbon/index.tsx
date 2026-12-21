@@ -30,7 +30,7 @@ export default function PortraitRibbon({ badge }: { badge: MemberBadge }) {
     <Link
       href={badge.href}
       title={badge.label}
-      className={`${className} hover:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-300/70`}
+      className={`${className} hover:translate-y-0.5`}
       {...(external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
     >
       {ribbon}

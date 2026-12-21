@@ -1,6 +1,6 @@
 'use client';
 
-import TextSizeControl from '@/components/Layout/TextSizeControl';
+import MotionToggle from '@/components/Layout/MotionToggle';
 import { FloridaFlagIcon, UsFlagIcon } from '@/components/Utility/FlagIcon';
 import { ShieldCheck } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -22,13 +22,16 @@ export default function OfficialSiteBar() {
           <span className="hidden truncate sm:inline">{t('fullLabel')}</span>
         </p>
         <span className="flex shrink-0 items-center gap-2.5">
-          <TextSizeControl />
-          <span aria-hidden className="h-4 w-px bg-primary-200/80" />
+          <MotionToggle />
+          <span
+            aria-hidden
+            className="motion-toggle h-4 w-px bg-primary-200/80"
+          />
           <span className="flex items-center gap-1.5">
             <UsFlagIcon height={13} className={FLAG_CLASS} />
             <FloridaFlagIcon height={13} className={FLAG_CLASS} />
           </span>
-          <span className="hidden text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-primary-500 sm:inline">
+          <span className="hidden text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-primary-600 sm:inline">
             {t('university')}
           </span>
         </span>

@@ -6,13 +6,20 @@ import PublicationExplorer from '@/components/Publications/Explorer';
 import { MemberData, getAllMembers } from '@/lib/members';
 import { PublicationData, getAllPublications } from '@/lib/publications';
 import { Suspense } from 'react';
+import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('pageTitles');
+  return { title: t('publications') };
+}
 
 export default async function Publications() {
   const t = await getTranslations('publications');
 
-  const publications: PublicationData[] =
-    getAllPublications().filter(isWithinArchiveWindow);
+  const publications: PublicationData[] = getAllPublications().filter(
+    isWithinArchiveWindow
+  );
   const members: Pick<MemberData, 'id' | 'name' | 'title' | 'thumbnail'>[] =
     getAllMembers()
       .filter((member) => member.id && member.name && member.thumbnail)

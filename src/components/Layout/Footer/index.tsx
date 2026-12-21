@@ -113,7 +113,15 @@ const Footer = async () => {
       <div className={`border-t ${RULE}`}>
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 py-5 text-[0.68rem] uppercase tracking-[0.26em] text-ink-500 md:flex-row">
           <span>{t('copyright', { year: new Date().getFullYear() })}</span>
-          <span className="tabular-nums">{BUILD_VERSION}</span>
+          <span className="flex items-center gap-5">
+            <Link
+              href="/accessibility"
+              className="text-ink-700 underline underline-offset-4 transition-colors duration-300 hover:text-primary-600"
+            >
+              {t('accessibility')}
+            </Link>
+            <span className="tabular-nums">{BUILD_VERSION}</span>
+          </span>
         </div>
       </div>
     </footer>
@@ -122,9 +130,9 @@ const Footer = async () => {
 
 function FooterHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-accent-700">
+    <h2 className="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-accent-700">
       {children}
-    </h3>
+    </h2>
   );
 }
 

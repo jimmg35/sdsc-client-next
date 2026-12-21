@@ -14,6 +14,7 @@ import {
 import { ArrowLeft, FileDown, GraduationCap, Mail } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
+import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
@@ -23,6 +24,14 @@ type Props = Promise<{
 }>;
 
 const RULE = 'border-accent-600/25';
+
+export async function generateMetadata(props: {
+  params: Props;
+}): Promise<Metadata> {
+  const { slug } = await props.params;
+  const member = getMemberById(slug);
+  return member ? { title: member.name } : {};
+}
 
 export async function generateStaticParams() {
   const members = getAllMembers();
@@ -160,13 +169,15 @@ export default async function ProfilePage(props: { params: Props }) {
                   {advisorMember ? (
                     <Link
                       href={`/member/${advisorMember.id}`}
-                      aria-label={t('viewProfileAria', { name: advisorName })}
                       className="group -mx-3 inline-flex items-center gap-4 rounded-2xl px-3 py-2 transition-colors duration-300 hover:bg-primary-50/55"
                     >
+                      {/* The link is named by what it shows, the advisor's
+                          name and title (WCAG 2.5.3); the portrait beside the
+                          name adds nothing to say aloud. */}
                       <Avatar
                         src={advisorMember.thumbnail}
                         size={44}
-                        alt={`${advisorName} portrait`}
+                        alt=""
                         variant="soft"
                         className="shrink-0 group-hover:scale-[1.04]"
                       />
@@ -199,7 +210,7 @@ export default async function ProfilePage(props: { params: Props }) {
               : ''
           }`}
         >
-          <main className="min-w-0 space-y-16">
+          <div className="min-w-0 space-y-16">
             {mdHtmlContent && (
               <section>
                 <SectionHeading title={t('biography')} />
@@ -223,7 +234,7 @@ export default async function ProfilePage(props: { params: Props }) {
                 </ul>
               </section>
             )}
-          </main>
+          </div>
 
           {hasAside && (
             /* Divided from the main column by a single rule instead of each
