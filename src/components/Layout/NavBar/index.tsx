@@ -22,7 +22,7 @@ import {
   X
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -81,6 +81,7 @@ const Navbar = () => {
   const pathname = usePathname();
   const [hasScrolled, setHasScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const isHoliday = useHolidaySeason();
 
   const isDense =
@@ -118,8 +119,12 @@ const Navbar = () => {
 
     document.body.style.overflow = 'hidden';
 
+    // Closing turns the panel inert, which would drop focus to <body> if it
+    // was inside; hand it back to the button that opened the menu.
     const handleKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsOpen(false);
+      if (event.key !== 'Escape') return;
+      setIsOpen(false);
+      menuButtonRef.current?.focus();
     };
     // The panel is lg:hidden, so widening past lg would leave the page
     // scroll-locked behind a menu nobody can see.
@@ -189,11 +194,11 @@ const Navbar = () => {
       </div>
 
       <div className={shellClass}>
-        <nav className={navClass}>
+        <nav aria-label={t('primaryLabel')} className={navClass}>
           <Link
             href="/"
             aria-label={t('home')}
-            className="shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-400"
+            className="shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-600"
           >
             {/* Shrunk with a transform rather than new width/height props, so
                 the image is never re-laid-out or re-requested mid-scroll. The
@@ -232,7 +237,7 @@ const Navbar = () => {
                     <Link
                       href={item.href}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`group relative inline-flex items-center gap-2 whitespace-nowrap rounded-md py-2 text-[0.7rem] font-semibold uppercase transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400 ${
+                      className={`group relative inline-flex items-center gap-2 whitespace-nowrap rounded-md py-2 text-[0.7rem] font-semibold uppercase transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 ${
                         isDense
                           ? 'px-2 tracking-[0.04em] xl:px-2.5 xl:tracking-[0.1em]'
                           : 'px-2.5 tracking-[0.08em] xl:px-3 xl:text-xs xl:tracking-[0.16em]'
@@ -260,10 +265,11 @@ const Navbar = () => {
           </div>
 
           <button
+            ref={menuButtonRef}
             type="button"
-            className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-accent-600/25 bg-surface/80 text-primary-600 transition hover:border-primary-300 hover:text-primary-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400 dark:bg-accent-200/80 lg:hidden"
+            className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-accent-600/25 bg-surface/80 text-primary-600 transition hover:border-primary-300 hover:text-primary-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 dark:bg-accent-200/80 lg:hidden"
             onClick={() => setIsOpen((prev) => !prev)}
-            aria-label="Toggle navigation"
+            aria-label={t('menuToggle')}
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
           >
@@ -284,8 +290,9 @@ const Navbar = () => {
 
         {/* <NotificationBanner /> */}
 
-        <div
+        <nav
           id="mobile-navigation"
+          aria-label={t('menuLabel')}
           className={`grid transition-[grid-template-rows] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:hidden ${
             isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
           }`}
@@ -297,7 +304,7 @@ const Navbar = () => {
                 hasScrolled ? 'mx-3 pb-4' : 'mx-4 pb-6'
               }`}
             >
-              <p className="text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-primary-500">
+              <p className="text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-primary-600">
                 {t('navigation')}
               </p>
 
@@ -358,7 +365,7 @@ const Navbar = () => {
               </div>
             </div>
           </div>
-        </div>
+        </nav>
       </div>
 
       {/* Floats under the bar while it sits at the top of the page and leaves

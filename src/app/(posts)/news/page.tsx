@@ -2,10 +2,16 @@ import NewsIndexRow from '@/components/News/NewsIndexRow';
 import Link from '@/components/Utility/Link';
 import { NewsData, getAllNews } from '@/lib/news';
 import { ArrowUpRight, RadioTower } from 'lucide-react';
+import type { Metadata } from 'next';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import Image from 'next/image';
 
 const RULE = 'border-accent-600/25';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('pageTitles');
+  return { title: t('news') };
+}
 
 export default async function News() {
   const t = await getTranslations('news');

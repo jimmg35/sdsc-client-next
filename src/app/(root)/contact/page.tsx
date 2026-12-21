@@ -1,12 +1,14 @@
-import {
-  ACADEMIC_EMAIL,
-  CONTACT_ADDRESS_LINES,
-  CONTACTS
-} from '@/lib/contact';
+import { ACADEMIC_EMAIL, CONTACTS, CONTACT_ADDRESS_LINES } from '@/lib/contact';
 import { ArrowUpRight } from 'lucide-react';
+import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
 const RULE = 'border-accent-600/25';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('pageTitles');
+  return { title: t('contact') };
+}
 
 export default async function Contact() {
   const t = await getTranslations('contact');

@@ -118,13 +118,15 @@ async function DirectorSpotlight({ member }: { member: MemberData }) {
 
   return (
     <section id="director" className="mt-20 scroll-mt-32 md:scroll-mt-40">
-      <p className="flex items-center gap-4 text-[0.7rem] font-semibold uppercase tracking-[0.34em] text-accent-700 md:tracking-[0.4em]">
+      {/* A heading, though it reads as an eyebrow: the director's name below
+          is an h3 like every member's, and needs a section above it. */}
+      <h2 className="flex items-center gap-4 text-[0.7rem] font-semibold uppercase tracking-[0.34em] text-accent-700 md:tracking-[0.4em]">
         <span
           aria-hidden
           className="h-px w-10 bg-gradient-to-r from-transparent to-accent-600/55"
         />
         {t('centerDirector')}
-      </p>
+      </h2>
 
       <div className="mt-10 flex flex-col gap-12 md:flex-row md:items-start md:gap-16">
         {/* Squared and framed like the director's letter on the home page,
@@ -215,7 +217,7 @@ async function MemberCard({ member }: { member: MemberData }) {
        read as one directory instead of twenty-two floating boxes. */
     <Link
       href={`/member/${member.id}`}
-      className={`group -mx-4 flex h-full gap-5 border-t ${RULE} px-4 py-6 transition-colors duration-300 hover:bg-primary-50/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-300/70`}
+      className={`group -mx-4 flex h-full gap-5 border-t ${RULE} px-4 py-6 transition-colors duration-300 hover:bg-primary-50/55`}
     >
       <Avatar
         src={member.thumbnail}
@@ -233,9 +235,7 @@ async function MemberCard({ member }: { member: MemberData }) {
           {member.name}
         </h3>
         {member.title && (
-          <p className="mt-2 line-clamp-3 text-sm leading-6 text-ink-700">
-            {member.title}
-          </p>
+          <p className="mt-2 text-sm leading-6 text-ink-700">{member.title}</p>
         )}
         {member.advisor && (
           <p className="mt-3 text-xs leading-5 text-ink-500">

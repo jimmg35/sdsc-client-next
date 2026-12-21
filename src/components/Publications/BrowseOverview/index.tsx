@@ -75,10 +75,12 @@ export default async function PublicationBrowseOverview({
               <dd className="text-[2.4rem] font-semibold leading-none tracking-[-0.03em] tabular-nums text-ink-900">
                 {item.value}
               </dd>
+              {/* A second <dd>: a <dl> group may hold only terms and
+                  definitions, or screen readers lose the pairing. */}
               {item.detail && (
-                <p className="order-last mt-3 text-sm leading-6 text-ink-700">
+                <dd className="order-last mt-3 text-sm leading-6 text-ink-700">
                   {item.detail}
-                </p>
+                </dd>
               )}
             </div>
           ))}

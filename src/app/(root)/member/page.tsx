@@ -2,6 +2,7 @@ import MembersDirectory, {
   type MemberDirectorySection
 } from '@/components/Members/Directory';
 import { MemberData, getMemberById } from '@/lib/members';
+import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
 const collectMembers = (entries: Array<MemberData | null>): MemberData[] =>
@@ -11,6 +12,11 @@ const sortMembersByName = (members: MemberData[]): MemberData[] =>
   [...members].sort((left, right) =>
     left.name.localeCompare(right.name, 'en', { sensitivity: 'base' })
   );
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('pageTitles');
+  return { title: t('members') };
+}
 
 export default async function Member() {
   const t = await getTranslations('members');

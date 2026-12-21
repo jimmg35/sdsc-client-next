@@ -460,7 +460,7 @@ const PublicationExplorer = ({
           >
             <div className="space-y-4">
               <div>
-                <p className="text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-primary-500">
+                <p className="text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-primary-600">
                   {t('filters.byYear')}
                 </p>
                 <p className="mt-2 text-sm text-ink-500">
@@ -492,7 +492,7 @@ const PublicationExplorer = ({
           >
             <div className="space-y-4">
               <div>
-                <p className="text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-primary-500">
+                <p className="text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-primary-600">
                   {t('filters.byMember')}
                 </p>
                 <p className="mt-2 text-sm text-ink-500">
@@ -531,11 +531,11 @@ const PublicationExplorer = ({
                       variant="soft"
                     />
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold">
+                      <p className="break-words text-sm font-semibold">
                         {member.name}
                       </p>
                       {member.title && (
-                        <p className="truncate text-[0.7rem] text-ink-500">
+                        <p className="mt-0.5 text-[0.7rem] leading-4 text-ink-500">
                           {member.title}
                         </p>
                       )}
@@ -553,7 +553,10 @@ const PublicationExplorer = ({
         >
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div className="space-y-1">
-              <p className="text-sm font-semibold text-ink-900">
+              {/* A status region, so a screen reader hears the new count when a
+                  filter, search or page changes it (WCAG 4.1.3), without
+                  focus leaving the control that was used. */}
+              <p role="status" className="text-sm font-semibold text-ink-900">
                 {sortedRecords.length
                   ? t('results.showing', {
                       start: pageStart,

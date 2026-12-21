@@ -223,7 +223,7 @@ export default function MGWR() {
           <p className="mt-8 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-ink-500">
             {t('whatsNew.minorTitle')}
           </p>
-          <ul className="mt-3 grid gap-x-10 sm:grid-cols-3">
+          <ul className="mt-3 grid grid-cols-1 gap-x-10 sm:grid-cols-3">
             {whatsNewItems.map((key) => (
               <li
                 key={key}
@@ -266,7 +266,7 @@ export default function MGWR() {
           <p className="mt-4 max-w-2xl text-sm leading-7 text-ink-700">
             {t('previous.description', { version: PREVIOUS_VERSION })}
           </p>
-          <ul className="mt-7 grid gap-x-10 sm:grid-cols-2">
+          <ul className="mt-7 grid grid-cols-1 gap-x-10 sm:grid-cols-2">
             {previousDownloads.map((item) => (
               <li key={item.key} className={`border-t ${RULE}`}>
                 <ResourceRow
@@ -284,7 +284,7 @@ export default function MGWR() {
                     className="mt-0.5 shrink-0 text-ink-500 transition-colors duration-300 group-hover:text-primary-600"
                   />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-medium text-ink-900 transition-colors duration-300 group-hover:text-primary-600">
+                    <span className="block break-words text-sm font-medium text-ink-900 transition-colors duration-300 group-hover:text-primary-600">
                       {t('previous.item', {
                         version: PREVIOUS_VERSION,
                         platform: t(`downloads.${item.key}.title`)
@@ -321,7 +321,7 @@ export default function MGWR() {
                       className="mt-0.5 shrink-0 text-ink-500 transition-colors duration-300 group-hover:text-primary-600"
                     />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-medium text-ink-900 transition-colors duration-300 group-hover:text-primary-600">
+                      <span className="block break-words text-sm font-medium text-ink-900 transition-colors duration-300 group-hover:text-primary-600">
                         {item.label}
                       </span>
                       <span className="mt-1 block text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-ink-500">
@@ -344,11 +344,11 @@ export default function MGWR() {
             <p className="mt-4 text-sm leading-7 text-ink-700">
               {t('sampleDatasetsHint')}
             </p>
-            <ul className="mt-7 grid gap-x-10 sm:grid-cols-2">
+            <ul className="mt-7 grid grid-cols-1 gap-x-10 sm:grid-cols-2">
               {sampleDatasets.map((dataset) => (
                 <li key={dataset.href} className={`border-t ${RULE}`}>
                   <ResourceRow href={dataset.href}>
-                    <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink-900 transition-colors duration-300 group-hover:text-primary-600">
+                    <span className="min-w-0 flex-1 break-words text-sm font-medium text-ink-900 transition-colors duration-300 group-hover:text-primary-600">
                       {dataset.name}
                     </span>
                     <ArrowDownToLine

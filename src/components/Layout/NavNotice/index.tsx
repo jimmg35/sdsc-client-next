@@ -43,10 +43,13 @@ export default function NavNotice() {
 
   return (
     <div className="flex justify-center px-3">
-      <div className="notice-glass pointer-events-auto mt-2 flex max-w-full items-center rounded-full border border-white/60 bg-surface/60 shadow-lift-sm backdrop-blur-md backdrop-saturate-150 dark:border-white/10 dark:bg-accent-100/60">
+      {/* Frosted enough that the small eyebrow keeps 4.5:1 over the dark
+          hero as well as the light pages. Focus rings are drawn inside the
+          pill, against its own light fill, for the same reason. */}
+      <div className="notice-glass pointer-events-auto mt-2 flex max-w-full items-center rounded-full border border-white/60 bg-surface/85 shadow-lift-sm backdrop-blur-md backdrop-saturate-150 dark:border-white/10 dark:bg-accent-100/60">
         <Link
           href={NOTICE_HREF}
-          className="group flex min-w-0 items-center gap-2.5 py-1.5 pl-3.5 pr-2 sm:gap-3"
+          className="group flex min-w-0 items-center gap-2.5 rounded-full py-1.5 pl-3.5 pr-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-600 sm:gap-3"
         >
           <span aria-hidden className="notice-dot" />
           <span className="hidden text-[0.62rem] font-semibold uppercase tracking-[0.26em] text-accent-700 sm:inline">
@@ -70,7 +73,7 @@ export default function NavNotice() {
           type="button"
           onClick={dismiss}
           aria-label={t('dismiss')}
-          className="mr-1.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-ink-500 transition hover:bg-ink-900/5 hover:text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary-400"
+          className="mr-1.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-ink-500 transition hover:bg-ink-900/5 hover:text-ink-900 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-600"
         >
           <X size={12} />
         </button>

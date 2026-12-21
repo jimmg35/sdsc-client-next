@@ -45,7 +45,7 @@ export default async function GuidePage() {
             <div className="panel-title mb-4">{t('whatChanged')}</div>
             <div className="space-y-4 text-sm text-ink-700">
               <div className="rounded-2xl border border-primary-100/80 bg-surface/80 p-4">
-                <div className="text-xs font-semibold uppercase tracking-[0.24em] text-primary-500">
+                <div className="text-xs font-semibold uppercase tracking-[0.24em] text-primary-600">
                   {t('newDestinationTitle')}
                 </div>
                 <p className="mt-2 text-sm leading-relaxed">
@@ -53,7 +53,7 @@ export default async function GuidePage() {
                 </p>
               </div>
               <div className="rounded-2xl border border-primary-100/80 bg-surface/80 p-4">
-                <div className="text-xs font-semibold uppercase tracking-[0.24em] text-primary-500">
+                <div className="text-xs font-semibold uppercase tracking-[0.24em] text-primary-600">
                   {t('stayUpdatedTitle')}
                 </div>
                 <p className="mt-2 text-sm leading-relaxed">
@@ -61,7 +61,7 @@ export default async function GuidePage() {
                 </p>
               </div>
               <div className="rounded-2xl border border-primary-100/80 bg-surface/80 p-4">
-                <div className="text-xs font-semibold uppercase tracking-[0.24em] text-primary-500">
+                <div className="text-xs font-semibold uppercase tracking-[0.24em] text-primary-600">
                   {t('needHelpTitle')}
                 </div>
                 <p className="mt-2 text-sm leading-relaxed">
